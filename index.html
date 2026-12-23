@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LvzhBus Sim</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="top">
+      <div><b>LvzhBus Sim</b> · Уровень <span id="level">1</span></div>
+      <div>Баланс: <span id="money">0</span> грн</div>
+      <div>Остановок: <span id="stops">0</span>/<span id="stopsTotal">3</span></div>
+      <div>Светофор: <span id="light" class="green">ЗЕЛЁНЫЙ</span></div>
+    </div>
+    <div class="bottom">
+      <div id="speed">0 км/ч</div>
+      <div id="gear">D</div>
+      <button id="doorsBtn" type="button">Двери: ЗАКР (E)</button>
+      <button id="camBtn" type="button">Камера: Кабина (C)</button>
+      <button id="nextLevelBtn" type="button" disabled>След. уровень</button>
+    </div>
+    <div id="msg">WASD / Стрелки — газ, тормоз, руль · Space — тормоз · E — двери · C — камера</div>
+  </div>
+  <canvas id="c"></canvas>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
