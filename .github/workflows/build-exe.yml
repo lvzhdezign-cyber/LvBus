@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Install Godot 4.3 & Export Templates
         run: |
           wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
@@ -19,6 +20,7 @@ jobs:
           wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
           unzip -q Godot_v4.3-stable_export_templates.tpz -d /tmp/templates
           mv /tmp/templates/templates/* ~/.local/share/godot/export_templates/4.3.stable/
+
       - name: Create export_presets.cfg
         run: |
           cat << 'EOF' > export_presets.cfg
@@ -26,13 +28,30 @@ jobs:
           name="Windows Desktop"
           platform="Windows Desktop"
           runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
           export_path="build/LvBus.exe"
+          encryption_include_filters=""
+          encryption_exclude_filters=""
+          encrypt_pck=false
+          encrypt_directory=false
+
+          [preset.0.options]
+          custom_template/debug=""
+          custom_template/release=""
+          debug/export_console_wrapper=1
+          binary_format/embed_pck=true
+          texture_format/s3tc_bptc=true
+          texture_format/etc2_astc=false
           EOF
+
       - name: Export EXE
         run: |
           mkdir -p build
-          godot --headless --export-release "Windows Desktop" build/LvBus.exe || true
+          godot --headless --export-release "Windows Desktop" build/LvBus.exe
+
       - uses: actions/upload-artifact@v4
         with:
           name: LvBus-Windows-EXE
-          path: build/
+          path: build/LvBus.exe
